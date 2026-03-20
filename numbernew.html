@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Number Guessing Game</title>
+
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #dbeafe, #fce7f3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .container {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        text-align: center;
+        width: 300px;
+    }
+
+    h1 {
+        color: #6366f1;
+    }
+
+    input {
+        padding: 10px;
+        width: 80%;
+        margin: 10px 0;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        text-align: center;
+    }
+
+    button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 10px;
+        background: #6366f1;
+        color: white;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #4f46e5;
+    }
+
+    .message {
+        margin-top: 15px;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🎯 Guess the Number</h1>
+    <p>Guess a number between 1 - 100</p>
+
+    <input type="number" id="guessInput" placeholder="Enter number">
+    <br>
+    <button onclick="checkGuess()">Guess</button>
+
+    <div class="message" id="message"></div>
+    <div id="turns"></div>
+</div>
+
+<script>
+    let num = Math.floor(Math.random() * 100) + 1;
+    let turns = 0;
+
+    function checkGuess() {
+        let guess = Number(document.getElementById("guessInput").value);
+        let message = document.getElementById("message");
+        let turnDisplay = document.getElementById("turns");
+
+        if (!guess) {
+            message.innerText = "⚠️ Enter a valid number!";
+            return;
+        }
+
+        turns++;
+
+        if (guess === num) {
+            message.innerText = "🎉 Correct! You got it!";
+            turnDisplay.innerText = "Turns taken: " + turns;
+        } 
+        else if (guess > num) {
+            message.innerText = "⬇️ Smaller number please!";
+        } 
+        else {
+            message.innerText = "⬆️ Bigger number please!";
+        }
+    }
+</script>
+
+</body>
+</html>
